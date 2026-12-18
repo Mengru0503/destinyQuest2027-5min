@@ -1967,7 +1967,8 @@
       background: #fffdf8;
       border: 3px solid var(--gold);
       box-shadow: 0 12px 28px rgba(201, 162, 74, 0.24);
-      cursor: zoom-in;
+      cursor: pointer;
+      text-decoration: none;
       transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
     .qr-box:hover {
@@ -3390,13 +3391,13 @@
                 </div>
               </div>
 
-              <div class="qr-box" id="qrTrigger" title="點擊放大報名 QR Code">
+              <a class="qr-box" id="qrTrigger" href="https://forms.gle/vadQWAJF3PoDdWhx6" target="_blank" rel="noopener noreferrer" title="點擊前往線上報名表單">
                 <img src="assets/qrcode.jpg" alt="116年考生祈福會報名連結 QR Code" />
                 <div>
-                  <div class="qr-label">掃碼立即報名</div>
-                  <div class="qr-sub">🔍 點擊可放大</div>
+                  <div class="qr-label">掃碼／點擊報名</div>
+                  <div class="qr-sub">👆 點擊前往報名表單</div>
                 </div>
-              </div>
+              </a>
             </div>
 
             <div class="info-organizer">
@@ -4088,9 +4089,8 @@
       document.getElementById('p6ToStep2Btn').addEventListener('click', () => goTo(5, 1));
       document.getElementById('p6ToStep1Btn').addEventListener('click', () => goTo(5, 0));
 
-      /* 11. P7: Poster & QR Code Lightbox */
+      /* 11. P7: Poster Lightbox */
       const posterTrigger = document.getElementById('posterTrigger');
-      const qrTrigger = document.getElementById('qrTrigger');
       const lightboxClose = document.getElementById('lightboxClose');
       const lightboxImg = document.getElementById('lightboxImg');
 
@@ -4102,7 +4102,6 @@
       function closeLightbox() { lightbox.classList.remove('open'); }
 
       posterTrigger.addEventListener('click', () => openLightbox('assets/poster.jpg', '116年考生祈福會報名海報（放大檢視）'));
-      qrTrigger.addEventListener('click', () => openLightbox('assets/qrcode.jpg', '116年考生祈福會報名連結 QR Code（放大檢視）'));
       lightboxClose.addEventListener('click', closeLightbox);
       lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
 
