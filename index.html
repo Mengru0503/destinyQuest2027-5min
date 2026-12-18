@@ -2681,6 +2681,9 @@
     body.mobile-rwd .qr-box img { width: 132px; height: 132px; }
     body.mobile-rwd .qr-label { font-size: 20px; }
     body.mobile-rwd .qr-sub { font-size: 14px; margin-top: 2px; }
+    .qr-sub-mob { display: none; }
+    body.mobile-rwd .qr-sub-desk { display: none; }
+    body.mobile-rwd .qr-sub-mob { display: block; }
     body.mobile-rwd .info-organizer { font-size: 14px; padding-top: 10px; }
 
     body.mobile-rwd #lightbox img {
@@ -3391,11 +3394,12 @@
                 </div>
               </div>
 
-              <a class="qr-box" id="qrTrigger" href="https://forms.gle/vadQWAJF3PoDdWhx6" target="_blank" rel="noopener noreferrer" title="點擊前往線上報名表單">
+              <a class="qr-box" id="qrTrigger" href="https://forms.gle/vadQWAJF3PoDdWhx6" target="_blank" rel="noopener noreferrer" title="桌機點擊放大掃描；手機點擊前往報名表單">
                 <img src="assets/qrcode.jpg" alt="116年考生祈福會報名連結 QR Code" />
                 <div>
-                  <div class="qr-label">掃碼／點擊報名</div>
-                  <div class="qr-sub">👆 點擊前往報名表單</div>
+                  <div class="qr-label">掃碼立即報名</div>
+                  <div class="qr-sub qr-sub-desk">🔍 點擊放大掃描</div>
+                  <div class="qr-sub qr-sub-mob">👆 點擊前往報名表單</div>
                 </div>
               </a>
             </div>
@@ -4089,8 +4093,9 @@
       document.getElementById('p6ToStep2Btn').addEventListener('click', () => goTo(5, 1));
       document.getElementById('p6ToStep1Btn').addEventListener('click', () => goTo(5, 0));
 
-      /* 11. P7: Poster Lightbox */
+      /* 11. P7: Poster & QR Code Lightbox (Desktop: zoom QR; Mobile: open form link) */
       const posterTrigger = document.getElementById('posterTrigger');
+      const qrTrigger = document.getElementById('qrTrigger');
       const lightboxClose = document.getElementById('lightboxClose');
       const lightboxImg = document.getElementById('lightboxImg');
 
@@ -4102,6 +4107,12 @@
       function closeLightbox() { lightbox.classList.remove('open'); }
 
       posterTrigger.addEventListener('click', () => openLightbox('assets/poster.jpg', '116年考生祈福會報名海報（放大檢視）'));
+      qrTrigger.addEventListener('click', (e) => {
+        if (!isMobileRwd) {
+          e.preventDefault();
+          openLightbox('assets/qrcode.jpg', '116年考生祈福會報名連結 QR Code（放大檢視）');
+        }
+      });
       lightboxClose.addEventListener('click', closeLightbox);
       lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
 
