@@ -1981,6 +1981,9 @@
       border-radius: 10px;
       background: #ffffff;
     }
+    .qr-box > div {
+      text-align: center;
+    }
     .qr-label {
       font-family: var(--font-sans);
       font-size: 28px;
@@ -2054,6 +2057,641 @@
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+    /* Mobile Vertical Roadmap (Hidden on Desktop) */
+    .mobile-roadmap {
+      display: none;
+    }
+
+    /* Bottom Mobile Prev/Next inside #bottomNav (Hidden on Desktop) */
+    .mob-nav-btn {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: #ffffff;
+      color: var(--blue-deep);
+      font-size: 20px;
+      font-weight: 900;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mob-nav-btn:disabled {
+      opacity: 0.28;
+    }
+
+    .tap-hint-mob {
+      display: none;
+    }
+
+    /* ============================================================
+       MOBILE / PORTRAIT RWD MODE (body.mobile-rwd)
+    ============================================================ */
+    body.mobile-rwd {
+      background: var(--paper);
+      overflow: hidden;
+    }
+
+    body.mobile-rwd #stage {
+      position: fixed;
+      inset: 0;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100dvh;
+      transform: none !important;
+      box-shadow: none;
+    }
+
+    body.mobile-rwd .nav-arrow {
+      display: none !important;
+    }
+
+    body.mobile-rwd .global-mountains {
+      height: 110px;
+      opacity: 0.25;
+    }
+
+    body.mobile-rwd .slide {
+      width: 100%;
+      height: 100%;
+      padding: 18px 16px 88px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      transform: none;
+    }
+
+    body.mobile-rwd .slide-header {
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    body.mobile-rwd .slide-title-group {
+      gap: 10px;
+    }
+    body.mobile-rwd .title-seal {
+      font-size: 14px;
+      padding: 3px 9px;
+      border-width: 1.5px;
+    }
+    body.mobile-rwd .slide-title {
+      font-size: 22px;
+      letter-spacing: 0.02em;
+    }
+    body.mobile-rwd .slide-title-divider {
+      margin-bottom: 12px;
+      height: 2px;
+    }
+    body.mobile-rwd .action-btn,
+    body.mobile-rwd .p4-tool-btn {
+      font-size: 13px;
+      padding: 7px 14px;
+      border-width: 1.5px;
+    }
+
+    /* Bottom Nav Mobile */
+    body.mobile-rwd #bottomNav {
+      bottom: 10px;
+      width: calc(100% - 24px);
+      max-width: 440px;
+      padding: 7px 12px;
+      gap: 10px;
+      justify-content: space-between;
+    }
+    body.mobile-rwd .mob-nav-btn {
+      display: inline-flex;
+    }
+    body.mobile-rwd .nav-dots {
+      gap: 6px;
+    }
+    body.mobile-rwd .nav-dot {
+      width: 8px;
+      height: 8px;
+    }
+    body.mobile-rwd .nav-dot.active {
+      width: 22px;
+    }
+    body.mobile-rwd #pageCounter {
+      font-size: 13px;
+    }
+    body.mobile-rwd .key-hint {
+      display: none;
+    }
+
+    body.mobile-rwd #timerWidget {
+      top: 10px;
+      right: 10px;
+      padding: 6px 12px;
+      gap: 8px;
+    }
+    body.mobile-rwd #timerDisplay {
+      font-size: 18px;
+      min-width: 56px;
+    }
+    body.mobile-rwd .timer-btn {
+      font-size: 12px;
+      padding: 3px 9px;
+    }
+
+    /* P1 Mobile */
+    body.mobile-rwd #slide-1 {
+      padding: 0 0 70px;
+    }
+    body.mobile-rwd .p1-canvas-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 16px 16px;
+      gap: 16px;
+      height: 100%;
+    }
+    body.mobile-rwd .p1-parallax-layer {
+      position: static;
+      inset: auto;
+      transform: none !important;
+      width: 100%;
+    }
+    body.mobile-rwd .p1-cloud,
+    body.mobile-rwd .p1-plane-wrap,
+    body.mobile-rwd #goldParticles {
+      display: none;
+    }
+    body.mobile-rwd .p1-banner-box {
+      position: static;
+      height: auto;
+      width: 100%;
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 26px rgba(18, 62, 89, 0.16);
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    body.mobile-rwd .p1-banner-img {
+      height: auto;
+      object-fit: contain;
+    }
+    body.mobile-rwd .p1-footer-panel {
+      position: static;
+      transform: none;
+      width: 100%;
+      padding: 20px 18px;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      border-radius: 18px;
+    }
+    body.mobile-rwd .p1-theme-pills {
+      font-size: 28px;
+      justify-content: center;
+      gap: 10px;
+      letter-spacing: 0.08em;
+    }
+    body.mobile-rwd .p1-theme-pills .x-gold {
+      font-size: 22px;
+    }
+    body.mobile-rwd .p1-subtitle {
+      font-size: 18px;
+      justify-content: center;
+      letter-spacing: 0.08em;
+    }
+    body.mobile-rwd .p1-subtitle::before {
+      display: none;
+    }
+    body.mobile-rwd .p1-meta-block {
+      padding-left: 0;
+      padding-top: 14px;
+      border-left: none;
+      border-top: 1.5px solid rgba(201, 162, 74, 0.5);
+      width: 100%;
+      justify-content: space-around;
+      gap: 12px;
+    }
+    body.mobile-rwd .p1-meta-label { font-size: 13px; }
+    body.mobile-rwd .p1-meta-val { font-size: 17px; }
+    body.mobile-rwd .tap-hint-mob {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-deep) 100%);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(18, 62, 89, 0.22);
+    }
+
+    /* P2 Mobile */
+    body.mobile-rwd .p2-surface-box {
+      padding: 6px 0 8px;
+      justify-content: space-evenly;
+      gap: 14px;
+    }
+    body.mobile-rwd .p2-lead {
+      font-size: 20px;
+      padding: 10px 20px;
+      text-align: center;
+    }
+    body.mobile-rwd .capsule-cloud {
+      width: 100%;
+      gap: 12px;
+      padding: 6px 0;
+    }
+    body.mobile-rwd .exam-capsule {
+      font-size: 20px;
+      padding: 11px 22px;
+      border-width: 2px;
+      animation: none;
+    }
+    body.mobile-rwd .click-prompt {
+      font-size: 15px;
+      padding: 8px 18px;
+    }
+    body.mobile-rwd .p2-deep-box {
+      padding: 4px 0 8px;
+      gap: 14px;
+      justify-content: space-between;
+    }
+    body.mobile-rwd .p2-grand-quote {
+      font-size: 28px;
+      letter-spacing: 0.05em;
+    }
+    body.mobile-rwd .roadmap-wrap {
+      display: none;
+    }
+    body.mobile-rwd .mobile-roadmap {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: 10px;
+      padding: 4px 8px;
+    }
+    .mob-rm-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #ffffff;
+      border: 1.5px solid rgba(201, 162, 74, 0.65);
+      border-radius: 14px;
+      padding: 11px 16px;
+      box-shadow: 0 4px 12px rgba(18, 62, 89, 0.08);
+    }
+    .mob-rm-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mob-rm-item.final .mob-rm-dot {
+      background: var(--red);
+    }
+    .mob-rm-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--ink-black);
+    }
+    .mob-rm-sub {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold-deep);
+      margin-left: 6px;
+    }
+    body.mobile-rwd .p2-conclusion {
+      font-size: 18px;
+      padding: 12px 20px;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    /* P3 Mobile */
+    body.mobile-rwd .coin-bar-panel {
+      padding: 10px 14px;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    body.mobile-rwd .coin-badge {
+      min-width: 0;
+      justify-content: center;
+      gap: 8px;
+    }
+    body.mobile-rwd .coin-icon { width: 32px; height: 32px; font-size: 15px; }
+    body.mobile-rwd .coin-label { font-size: 17px; }
+    body.mobile-rwd .coin-count { font-size: 26px; min-width: 34px; }
+    body.mobile-rwd .coin-max { font-size: 16px; }
+    body.mobile-rwd .coin-track-wrap { padding-top: 0; padding-bottom: 4px; }
+    body.mobile-rwd .coin-track { height: 12px; }
+    body.mobile-rwd .coin-ticks {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: auto;
+      margin-top: 6px;
+    }
+    body.mobile-rwd .coin-tick {
+      position: static !important;
+      transform: none !important;
+      font-size: 12px;
+    }
+    body.mobile-rwd .arch-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 0;
+      flex: none;
+    }
+    body.mobile-rwd .arch-card {
+      height: 162px;
+    }
+    body.mobile-rwd .arch-face {
+      border-radius: 20px;
+      padding: 14px 18px;
+      justify-content: center;
+      gap: 6px;
+    }
+    body.mobile-rwd .arch-face::before {
+      border-radius: 14px;
+      inset: 6px;
+    }
+    body.mobile-rwd .arch-art,
+    body.mobile-rwd .arch-flip-hint {
+      display: none;
+    }
+    body.mobile-rwd .stage-num { font-size: 12px; padding: 3px 12px; }
+    body.mobile-rwd .arch-title { font-size: 21px !important; margin-top: 2px; }
+    body.mobile-rwd .arch-coin-pill { font-size: 14px; padding: 3px 12px; margin-top: 2px; }
+    body.mobile-rwd .arch-desc,
+    body.mobile-rwd .arch-front .arch-desc.compact {
+      font-size: 16px;
+      line-height: 1.42;
+      text-align: center;
+    }
+    body.mobile-rwd .arch-back-motto {
+      font-size: 21px !important;
+      padding: 5px 8px;
+      width: 100%;
+    }
+    body.mobile-rwd .arch-back .arch-desc {
+      font-size: 16px;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    /* P4 Mobile */
+    body.mobile-rwd .p4-showcase-box {
+      grid-template-columns: 1fr;
+      flex: none;
+      border-width: 2px;
+      border-radius: 18px;
+    }
+    body.mobile-rwd .p4-cinema {
+      padding: 14px 14px 12px;
+      border-right: none;
+      border-bottom: 2px solid rgba(240, 211, 127, 0.35);
+      gap: 10px;
+    }
+    body.mobile-rwd .p4-badge { font-size: 13px; padding: 4px 12px; }
+    body.mobile-rwd .p4-time { font-size: 13px; }
+    body.mobile-rwd .p4-npc-row { gap: 12px; }
+    body.mobile-rwd .p4-avatar { width: 68px; height: 68px; border-width: 2px; }
+    body.mobile-rwd .p4-avatar.wenchang { width: 76px; height: 76px; }
+    body.mobile-rwd .p4-avatar svg { width: 54px; height: 54px; }
+    body.mobile-rwd .p4-actor-tag { font-size: 12px; padding: 2px 8px; margin-top: 4px; }
+    body.mobile-rwd .p4-prop-row { min-height: 30px; gap: 6px; }
+    body.mobile-rwd .p4-prop-chip { font-size: 13px; padding: 4px 10px; }
+    body.mobile-rwd .p4-student-bar { padding: 6px 12px; gap: 10px; }
+    body.mobile-rwd .p4-student-avatar { width: 44px; height: 44px; }
+    body.mobile-rwd .p4-student-avatar svg { width: 34px; height: 34px; }
+    body.mobile-rwd .p4-student-bubble { font-size: 14px; padding: 5px 12px; }
+    body.mobile-rwd .p4-subtitle-card {
+      padding: 12px 14px;
+      min-height: 82px;
+      border-width: 2px;
+    }
+    body.mobile-rwd .p4-sub-speaker { font-size: 14px; }
+    body.mobile-rwd .p4-sub-line { font-size: 16px; line-height: 1.45; }
+    body.mobile-rwd .p4-companion {
+      padding: 16px 14px;
+      gap: 10px;
+    }
+    body.mobile-rwd .p4-comp-title { font-size: 20px; }
+    body.mobile-rwd .p4-comp-coin { font-size: 14px; padding: 4px 12px; }
+    body.mobile-rwd .p4-feature-item { padding: 10px 14px; }
+    body.mobile-rwd .p4-feature-item h3 { font-size: 16px; }
+    body.mobile-rwd .p4-feature-item p { font-size: 15px; }
+    body.mobile-rwd .p4-gold-cert { padding: 12px 14px; }
+    body.mobile-rwd .p4-cert-sub { font-size: 12px; }
+    body.mobile-rwd .p4-cert-title { font-size: 24px; }
+    body.mobile-rwd .p4-cert-name { font-size: 20px; padding: 2px 18px; }
+    body.mobile-rwd .p4-cert-stamp { width: 36px; height: 36px; font-size: 10px; right: -16px; top: -10px; }
+    body.mobile-rwd .p4-cert-meta { font-size: 13px; }
+
+    /* P5 Mobile */
+    body.mobile-rwd .p5-surface-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-content: start;
+    }
+    body.mobile-rwd .scroll-wrapper {
+      height: auto;
+      flex-direction: row;
+      width: 100%;
+    }
+    body.mobile-rwd .scroll-rod {
+      display: none;
+    }
+    body.mobile-rwd .red-scroll-body {
+      width: 100%;
+      height: auto;
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 3px solid #e2be69;
+    }
+    body.mobile-rwd .red-scroll-body::before {
+      inset: 6px;
+    }
+    body.mobile-rwd .scroll-brush-text {
+      flex-direction: row;
+      font-size: 38px;
+      gap: 18px;
+      clip-path: none !important;
+      animation: none !important;
+    }
+    body.mobile-rwd .scroll-seal-stamp {
+      display: none;
+    }
+    body.mobile-rwd .ceremony-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    body.mobile-rwd .ceremony-card {
+      padding: 16px 18px;
+      gap: 8px;
+      border-radius: 16px;
+    }
+    body.mobile-rwd .ceremony-num { width: 34px; height: 34px; font-size: 17px; border-radius: 8px; }
+    body.mobile-rwd .ceremony-title { font-size: 21px; }
+    body.mobile-rwd .ceremony-desc { font-size: 17px; line-height: 1.48; }
+
+    body.mobile-rwd .p5-deep-panel {
+      grid-template-columns: 1fr;
+      padding: 18px 16px;
+      gap: 14px;
+      border-radius: 20px;
+      height: auto;
+    }
+    body.mobile-rwd .flame-svg { width: 130px; height: 145px; }
+    body.mobile-rwd .flame-caption { font-size: 20px; margin-top: 2px; }
+    body.mobile-rwd .meaning-list { gap: 12px; }
+    body.mobile-rwd .meaning-eyebrow { font-size: 17px; text-align: center; }
+    body.mobile-rwd .meaning-item { padding: 14px 16px; gap: 14px; border-radius: 14px; }
+    body.mobile-rwd .meaning-badge { width: 36px; height: 36px; font-size: 18px; }
+    body.mobile-rwd .meaning-text h3 { font-size: 20px; margin-bottom: 4px; }
+    body.mobile-rwd .meaning-text p { font-size: 16px; }
+
+    /* P6 Mobile */
+    body.mobile-rwd #slide-6 {
+      padding: 18px 16px 76px;
+    }
+    body.mobile-rwd .p6-hero-quote {
+      margin: 0 0 14px;
+      padding: 16px 18px;
+      border-radius: 16px;
+    }
+    body.mobile-rwd .p6-hero-quote h2 {
+      font-size: 24px;
+      letter-spacing: 0.04em;
+    }
+    body.mobile-rwd .vow-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      flex: none;
+    }
+    body.mobile-rwd .vow-card {
+      flex-direction: row;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 18px 20px;
+      gap: 18px;
+      border-radius: 18px;
+    }
+    body.mobile-rwd .vow-circle {
+      width: 72px;
+      height: 72px;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    body.mobile-rwd .vow-desc {
+      font-size: 20px;
+      line-height: 1.45;
+    }
+    body.mobile-rwd .p6-step2-body {
+      padding: 6px 0;
+      gap: 14px;
+      justify-content: flex-start;
+    }
+    body.mobile-rwd .flow-steps-row {
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    body.mobile-rwd .flow-step-card {
+      width: 100%;
+      flex-direction: row;
+      text-align: left;
+      padding: 14px 18px;
+      gap: 16px;
+      border-radius: 18px;
+    }
+    body.mobile-rwd .flow-step-icon {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+    }
+    body.mobile-rwd .flow-step-icon svg { width: 32px; height: 32px; }
+    body.mobile-rwd .flow-step-tag { font-size: 12px; }
+    body.mobile-rwd .flow-step-title { font-size: 22px; }
+    body.mobile-rwd .flow-step-sub { font-size: 16px; }
+    body.mobile-rwd .flow-arrow {
+      transform: rotate(90deg);
+    }
+    body.mobile-rwd .flow-arrow svg { width: 28px; height: 20px; }
+    body.mobile-rwd .p6-closing-banner {
+      font-size: 18px;
+      padding: 14px 20px;
+      text-align: center;
+      letter-spacing: 0.04em;
+      width: 100%;
+    }
+
+    /* P7 Mobile */
+    body.mobile-rwd .p7-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: start;
+      flex: none;
+    }
+    body.mobile-rwd .poster-frame {
+      display: none;
+    }
+    body.mobile-rwd .info-card {
+      padding: 18px 16px;
+      gap: 14px;
+      border-radius: 18px;
+    }
+    body.mobile-rwd .info-header {
+      flex-direction: column;
+      gap: 4px;
+      padding-bottom: 10px;
+    }
+    body.mobile-rwd .info-main-title { font-size: 26px; }
+    body.mobile-rwd .info-slogan { font-size: 18px; letter-spacing: 0.1em; }
+    body.mobile-rwd .info-body-split {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    body.mobile-rwd .info-rows { gap: 10px; }
+    body.mobile-rwd .info-row {
+      grid-template-columns: 66px 1fr;
+      gap: 10px;
+    }
+    body.mobile-rwd .info-label { font-size: 15px; padding: 4px 8px; }
+    body.mobile-rwd .info-val { font-size: 17px; line-height: 1.45; }
+    body.mobile-rwd .qr-box {
+      flex-direction: row;
+      justify-content: center;
+      padding: 14px;
+      gap: 16px;
+    }
+    body.mobile-rwd .qr-box img { width: 132px; height: 132px; }
+    body.mobile-rwd .qr-label { font-size: 20px; }
+    body.mobile-rwd .qr-sub { font-size: 14px; margin-top: 2px; }
+    body.mobile-rwd .info-organizer { font-size: 14px; padding-top: 10px; }
+
+    body.mobile-rwd #lightbox img {
+      max-width: 92vw;
+      max-height: 82dvh;
+    }
+    body.mobile-rwd #lightboxClose {
+      top: 16px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      font-size: 24px;
     }
   </style>
 </head>
@@ -2142,6 +2780,7 @@
                 <span class="p1-meta-val">中和堂</span>
               </div>
             </div>
+            <div class="tap-hint-mob">👆 點擊螢幕開始體驗</div>
           </div>
         </div>
       </section>
@@ -2196,6 +2835,15 @@
                   <path class="roadmap-path-main" id="roadmapMainPath" d="M 110,310 C 310,310 355,155 545,165 C 735,175 785,295 975,275 C 1160,255 1215,135 1565,140" />
                   <g id="roadmapNodes"></g>
                 </svg>
+              </div>
+
+              <!-- Mobile Portrait Vertical Roadmap -->
+              <div class="mobile-roadmap">
+                <div class="mob-rm-item"><span class="mob-rm-dot">1</span><span class="mob-rm-title">求學</span><span class="mob-rm-sub">（志於學）</span></div>
+                <div class="mob-rm-item"><span class="mob-rm-dot">2</span><span class="mob-rm-title">立業</span><span class="mob-rm-sub">（而立）</span></div>
+                <div class="mob-rm-item"><span class="mob-rm-dot">3</span><span class="mob-rm-title">成家</span></div>
+                <div class="mob-rm-item"><span class="mob-rm-dot">4</span><span class="mob-rm-title">不惑</span></div>
+                <div class="mob-rm-item final"><span class="mob-rm-dot">5</span><span class="mob-rm-title">知命</span></div>
               </div>
 
               <div class="p2-conclusion">每個階段，都有一場等著我們的考試</div>
@@ -2641,9 +3289,11 @@
                     <path d="M32 54 C18 44 10 34 10 23 C10 15 16 10 23 10 C27.5 10 30.5 12.5 32 15.5 C33.5 12.5 36.5 10 41 10 C48 10 54 15 54 23 C54 34 46 44 32 54 Z"/>
                   </svg>
                 </div>
-                <span class="flow-step-tag">STEP 01</span>
-                <h2 class="flow-step-title">感恩道場</h2>
-                <p class="flow-step-sub">銘記道場與前賢付出</p>
+                <div>
+                  <span class="flow-step-tag">STEP 01</span>
+                  <h2 class="flow-step-title">感恩道場</h2>
+                  <p class="flow-step-sub">銘記道場與前賢付出</p>
+                </div>
               </div>
 
               <div class="flow-arrow">
@@ -2660,9 +3310,11 @@
                     <circle cx="32" cy="17" r="7"/>
                   </svg>
                 </div>
-                <span class="flow-step-tag">STEP 02</span>
-                <h2 class="flow-step-title">協助善後</h2>
-                <p class="flow-step-sub">共同參與場地整理</p>
+                <div>
+                  <span class="flow-step-tag">STEP 02</span>
+                  <h2 class="flow-step-title">協助善後</h2>
+                  <p class="flow-step-sub">共同參與場地整理</p>
+                </div>
               </div>
 
               <div class="flow-arrow">
@@ -2679,9 +3331,11 @@
                     <path d="M32 6 V10 M32 54 V58 M6 32 H10 M54 32 H58" stroke-linecap="round"/>
                   </svg>
                 </div>
-                <span class="flow-step-tag">STEP 03</span>
-                <h2 class="flow-step-title">行功立德</h2>
-                <p class="flow-step-sub">落實立願、圓滿賦歸</p>
+                <div>
+                  <span class="flow-step-tag">STEP 03</span>
+                  <h2 class="flow-step-title">行功立德</h2>
+                  <p class="flow-step-sub">落實立願、圓滿賦歸</p>
+                </div>
               </div>
             </div>
 
@@ -2738,8 +3392,10 @@
 
               <div class="qr-box" id="qrTrigger" title="點擊放大報名 QR Code">
                 <img src="assets/qrcode.jpg" alt="116年考生祈福會報名連結 QR Code" />
-                <div class="qr-label">掃碼立即報名</div>
-                <div class="qr-sub">🔍 點擊可放大</div>
+                <div>
+                  <div class="qr-label">掃碼立即報名</div>
+                  <div class="qr-sub">🔍 點擊可放大</div>
+                </div>
               </div>
             </div>
 
@@ -2765,8 +3421,10 @@
 
     <!-- Bottom Navigation -->
     <nav id="bottomNav" aria-label="投影片導覽">
+      <button class="mob-nav-btn" id="mobPrevBtn" type="button" aria-label="上一步">‹</button>
       <div class="nav-dots" id="navDots"></div>
       <span id="pageCounter">1 / 7</span>
+      <button class="mob-nav-btn" id="mobNextBtn" type="button" aria-label="下一步">›</button>
       <span class="key-hint">→ / ↓ / 空白鍵：下一步動畫 · ← / ↑：上一步 · F 全螢幕 · T 計時</span>
     </nav>
 
@@ -2781,11 +3439,18 @@
     (function () {
       'use strict';
 
-      /* 1. Stage Responsive Scaling (1920x1080 Centered) */
+      /* 1. Stage Responsive Scaling (Desktop 1920x1080 vs Mobile Portrait RWD) */
       const stage = document.getElementById('stage');
+      let isMobileRwd = false;
       function scaleStage() {
-        const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-        stage.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+        isMobileRwd = window.innerWidth <= 900 || window.innerHeight > window.innerWidth;
+        document.body.classList.toggle('mobile-rwd', isMobileRwd);
+        if (isMobileRwd) {
+          stage.style.transform = 'none';
+        } else {
+          const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+          stage.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+        }
       }
       window.addEventListener('resize', scaleStage);
       document.addEventListener('fullscreenchange', scaleStage);
@@ -2802,6 +3467,8 @@
 
       const prevBtn = document.getElementById('prevBtn');
       const nextBtn = document.getElementById('nextBtn');
+      const mobPrevBtn = document.getElementById('mobPrevBtn');
+      const mobNextBtn = document.getElementById('mobNextBtn');
       const navDotsEl = document.getElementById('navDots');
       const pageCounter = document.getElementById('pageCounter');
       const topProgressFill = document.getElementById('topProgressFill');
@@ -2833,6 +3500,8 @@
 
         prevBtn.disabled = currentSlide === 0 && currentStep === 0;
         nextBtn.disabled = currentSlide === totalSlides - 1 && currentStep === SLIDE_MAX_STEP[totalSlides - 1];
+        mobPrevBtn.disabled = prevBtn.disabled;
+        mobNextBtn.disabled = nextBtn.disabled;
       }
 
       function goTo(slideIdx, stepIdx) {
@@ -2873,6 +3542,48 @@
 
       prevBtn.addEventListener('click', retreat);
       nextBtn.addEventListener('click', advance);
+      mobPrevBtn.addEventListener('click', (e) => { e.stopPropagation(); retreat(); });
+      mobNextBtn.addEventListener('click', (e) => { e.stopPropagation(); advance(); });
+
+      /* Mobile Tap-Anywhere to Advance & Horizontal Swipe */
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchMoved = false;
+
+      const slidesWrap = document.querySelector('.slides-wrap');
+      slidesWrap.addEventListener('touchstart', (e) => {
+        if (!isMobileRwd || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchMoved = false;
+      }, { passive: true });
+
+      slidesWrap.addEventListener('touchmove', (e) => {
+        if (!isMobileRwd || e.touches.length !== 1) return;
+        const dx = Math.abs(e.touches[0].clientX - touchStartX);
+        const dy = Math.abs(e.touches[0].clientY - touchStartY);
+        if (dx > 12 || dy > 12) touchMoved = true;
+      }, { passive: true });
+
+      slidesWrap.addEventListener('touchend', (e) => {
+        if (!isMobileRwd) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+        if (Math.abs(dx) > 55 && dy < 60) {
+          if (dx < 0) advance();
+          else retreat();
+        }
+      }, { passive: true });
+
+      slidesWrap.addEventListener('click', (e) => {
+        if (!isMobileRwd) return;
+        if (touchMoved) { touchMoved = false; return; }
+        if (lightbox.classList.contains('open')) return;
+        if (e.target.closest('button, a, #qrTrigger, #posterTrigger, .arch-card, #p2SurfaceTrigger, #p5Surface')) {
+          return;
+        }
+        advance();
+      });
 
       function applySlideStep(slideIdx, stepIdx, slideChanged) {
         if (slideIdx === 1) {
@@ -3182,7 +3893,12 @@
       }
 
       archCards.forEach((card) => {
-        card.addEventListener('click', () => {
+        card.addEventListener('click', (e) => {
+          if (isMobileRwd) {
+            e.stopPropagation();
+            advance();
+            return;
+          }
           card.classList.toggle('flipped');
           updateCoins();
           currentStep = archCards.filter((c) => c.classList.contains('flipped')).length;
